@@ -33,7 +33,7 @@
   --font-display: "Canva Display", "Baloo 2", "Fredoka", system-ui, sans-serif;
   --font-nav: "Nunito", system-ui, sans-serif;
   --layout-max: 1240px;
-  --header-stack: 9.125rem;
+  --header-stack: 7.57rem;
   --font-body: "Nunito", system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
   --container: min(var(--layout-max), 92vw);
@@ -380,8 +380,8 @@ a:hover {
   position: absolute;
   right: 2%;
   bottom: 2%;
-  opacity: 0.95;
-  filter: hue-rotate(78deg) saturate(0.65) brightness(1.08);
+  opacity: 1;
+  pointer-events: none;
 }
 
 .hero__mascots img {
@@ -783,12 +783,20 @@ a:hover {
     gap: 2.25rem;
   }
 
+  :root {
+    --header-stack: 7.5625rem;
+  }
+
+  .hero__cta {
+    display: none;
+  }
+
   #inicio.hero {
     min-height: calc(900px - var(--header-stack));
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 1.5rem 0 2.5rem;
+    padding: 1.35rem 0 2.25rem;
   }
 
   .hero__grid {
@@ -1013,7 +1021,7 @@ a:hover {
 
   .hero__photo {
     aspect-ratio: 1 / 1.08;
-    object-position: 50% 18%;
+    object-position: 50% 15%;
   }
 
   .hero__mascots {
