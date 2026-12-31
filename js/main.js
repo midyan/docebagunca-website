@@ -95,10 +95,10 @@
       }
     });
     document
-      .querySelectorAll('[data-site-ref="logo-text"], [data-site-ref="logo-text-footer"]')
+      .querySelectorAll('[data-site-ref="logo-image"], [data-site-ref="logo-image-footer"]')
       .forEach(function (el) {
         if (data.site && data.site.nameDisplay) {
-          el.textContent = data.site.nameDisplay;
+          el.setAttribute("alt", data.site.nameDisplay);
         }
       });
 

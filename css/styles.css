@@ -156,22 +156,15 @@ a:hover {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   text-decoration: none;
-  color: var(--purple-display);
+  line-height: 0;
 }
 
-.logo__text {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.logo__mark {
-  border-radius: 0;
+.logo__brand {
+  display: block;
+  width: auto;
+  height: clamp(2.35rem, 7vw, 2.75rem);
   object-fit: contain;
-  background: transparent;
 }
 
 .nav__list {
@@ -646,20 +639,8 @@ a:hover {
   text-align: center;
 }
 
-.logo--footer {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-}
-
-.logo--footer .logo__mark {
-  width: 48px;
-  height: 48px;
-}
-
-.logo--footer .logo__text {
-  font-size: 1.35rem;
-  line-height: 1.1;
+.logo--footer .logo__brand {
+  height: clamp(2.5rem, 6.5vw, 3rem);
 }
 
 /* Responsive */
@@ -815,9 +796,8 @@ a:hover {
     background: #f0bcb6;
   }
 
-  .logo__text {
-    font-size: 1.5rem;
-    color: #9a86c4;
+  .logo__brand {
+    height: 3.25rem;
   }
 
   .nav__list {
