@@ -528,6 +528,11 @@ a:hover {
   display: none;
 }
 
+/* Golden compare overlays: never in document flow below desktop regression width */
+.pixel-snap__overlay {
+  display: none !important;
+}
+
 .galeria__stage {
   display: grid;
   gap: 0.9rem;
@@ -1204,7 +1209,7 @@ a:hover {
   }
 
   .pixel-snap__overlay {
-    display: block;
+    display: block !important;
     width: 1400px;
     height: 775px;
     max-width: none;
