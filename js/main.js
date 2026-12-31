@@ -15,6 +15,20 @@
     return url;
   }
 
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function setSiteRefText(ref, text) {
+    const el = document.querySelector('[data-site-ref="' + ref + '"]');
+    if (el && text != null && text !== "") {
+      el.textContent = text;
+    }
+  }
+
   function applyNavItems(data, key, prefix) {
     const items = data.nav && data.nav[key];
     if (!Array.isArray(items)) {
@@ -132,6 +146,65 @@
     );
     if (copyrightName && data.site && data.site.copyrightName) {
       copyrightName.textContent = data.site.copyrightName;
+    }
+
+    if (data.hero) {
+      const heroTitle = document.querySelector('[data-site-ref="hero-title"]');
+      if (heroTitle) {
+        if (Array.isArray(data.hero.titleLines) && data.hero.titleLines.length) {
+          heroTitle.innerHTML = data.hero.titleLines
+            .map(escapeHtml)
+            .join("<br />");
+        } else if (data.hero.title) {
+          heroTitle.textContent = data.hero.title;
+        }
+      }
+      if (data.hero.lead) {
+        setSiteRefText("hero-lead", data.hero.lead);
+      }
+    }
+
+    if (data.sobre) {
+      if (data.sobre.pill) {
+        setSiteRefText("sobre-pill", data.sobre.pill);
+      }
+      if (data.sobre.title) {
+        setSiteRefText("sobre-title", data.sobre.title);
+      }
+      const sobreProse = document.querySelector('[data-site-ref="sobre-prose"]');
+      if (sobreProse && Array.isArray(data.sobre.paragraphs)) {
+        sobreProse.innerHTML = data.sobre.paragraphs
+          .map(function (paragraph) {
+            return "<p>" + paragraph + "</p>";
+          })
+          .join("");
+      }
+    }
+
+    if (data.acervo) {
+      if (data.acervo.pill) {
+        setSiteRefText("acervo-pill", data.acervo.pill);
+      }
+      if (data.acervo.title) {
+        setSiteRefText("acervo-title", data.acervo.title);
+      }
+      if (data.acervo.lead) {
+        setSiteRefText("acervo-lead", data.acervo.lead);
+      }
+      if (Array.isArray(data.acervo.products)) {
+        data.acervo.products.forEach(function (product, index) {
+          setSiteRefText("product-card-" + index, product.title);
+        });
+      }
+    }
+
+    if (data.orcamentos) {
+      if (data.orcamentos.title) {
+        setSiteRefText("orcamentos-title", data.orcamentos.title);
+      }
+      if (data.orcamentos.text) {
+        setSiteRefText("orcamentos-text", data.orcamentos.text);
+      }
     }
   }
 

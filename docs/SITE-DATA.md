@@ -18,10 +18,14 @@ The site loads this file in the browser (`fetch` in `js/main.js`) and updates li
 | `nav.header` / `nav.footer` | Arrays of `{ "label", "href" }` for main and footer navigation. |
 | `ctas.hero` / `ctas.orcamentos` | Button `label` only; WhatsApp URLs are built from `contact.phone.e164` and `contact.whatsapp.quoteMessage`. |
 | `footer.whatsappLabel` | Visible text for the footer WhatsApp line (include the display phone if you want it shown). |
+| `hero` | `titleLines` (array of strings, joined with `<br />` in the H1) or `title`; `lead` (hero paragraph). |
+| `sobre` | `pill`, `title`, `paragraphs` (array of HTML strings, each wrapped in `<p>`; may include `<strong>`). |
+| `acervo` | `pill`, `title`, `lead`; `products` array of `{ "title" }` for product cards (`data-site-ref="product-card-0"` …). |
+| `orcamentos` | `title` and `text` for the quote section heading and body copy. |
 
 ## WhatsApp URLs
 
-- **Icon / footer contact (no prefill):** `{baseUrl}/{e164}` → e.g. `https://wa.me/5547999999999`
+- **Icon / footer contact (no prefill):** `{baseUrl}/{e164}` → e.g. `https://wa.me/5571997036019`
 - **Hero and Orçamentos buttons:** same URL with `?text=` + URL-encoded `quoteMessage`
 
 After you change `e164` or `quoteMessage`, update `footer.whatsappLabel` and `contact.phone.display` if those strings should stay in sync.

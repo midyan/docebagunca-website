@@ -11,8 +11,8 @@
   },
   "contact": {
     "phone": {
-      "display": "(47) 99999-9999",
-      "e164": "5547999999999"
+      "display": "(71) 99703-6019",
+      "e164": "5571997036019"
     },
     "email": "contato@docebagunca.com.br",
     "whatsapp": {
@@ -25,8 +25,8 @@
       "ariaLabel": "WhatsApp"
     },
     "instagram": {
-      "url": "https://instagram.com/docebagunca",
-      "handle": "@docebagunca",
+      "url": "https://instagram.com/docebaguncasoftplay",
+      "handle": "@docebaguncasoftplay",
       "ariaLabel": "Instagram"
     }
   },
@@ -52,6 +52,33 @@
     }
   },
   "footer": {
-    "whatsappLabel": "WhatsApp: (47) 99999-9999"
+    "whatsappLabel": "WhatsApp: (71) 99703-6019"
+  },
+  "hero": {
+    "titleLines": ["Frase de efeito", "da doce bagunça"],
+    "lead": "Locação de playgrounds softplay premium para bebês e crianças de 0 a 5 anos. Espaços de brincar seguros, higiênicos e que combinam com a decoração da sua festa."
+  },
+  "sobre": {
+    "pill": "Sobre a Doce Bagunça",
+    "title": "Olá!",
+    "paragraphs": [
+      "A Doce bagunça é uma empresa especializada em playgrounds no estilo softplay, que são brinquedos seguros, sem quinas, macios e adequados para a primeira infância (0 a 5 anos).",
+      "Nós transformamos o playground do seu evento em uma experiência <strong>divertida</strong> para as crianças e <strong>tranquila</strong> para os pais, sem competir com a decoração das festas, pelo contrário, nosso objetivo é fazer com que o playground deixe de ser um detalhe e se torne o &ldquo;UAU&rdquo; da sua festa."
+    ]
+  },
+  "acervo": {
+    "pill": "Nosso acervo",
+    "title": "Playgrounds completos e modulares",
+    "lead": "Um acervo premium para o estímulo motor e a diversão segura de bebês e crianças pequenas. Monte a combinação perfeita para a sua festa.",
+    "products": [
+      { "title": "Piscina de bolinhas" },
+      { "title": "Mini pula-pula" },
+      { "title": "Módulos de escalada" },
+      { "title": "Tatames & cercados" }
+    ]
+  },
+  "orcamentos": {
+    "title": "Vamos deixar a sua festa ainda mais especial?",
+    "text": "Entre em contato pelo WhatsApp e montamos juntos o playground ideal para o seu evento — montagem, retirada e higienização inclusas no serviço."
   }
 }
