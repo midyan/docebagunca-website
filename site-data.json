@@ -1,0 +1,57 @@
+{
+  "site": {
+    "name": "Doce Bagunça",
+    "nameDisplay": "doce bagunça",
+    "title": "Doce Bagunça — Playgrounds softplay",
+    "copyrightName": "Doce Bagunça"
+  },
+  "meta": {
+    "description": "Locação de playgrounds softplay premium para bebês e crianças de 0 a 5 anos. Espaços seguros, higiênicos e que combinam com a decoração da sua festa.",
+    "ogDescription": "Playgrounds softplay premium para festas infantis em Santa Catarina."
+  },
+  "contact": {
+    "phone": {
+      "display": "(47) 99999-9999",
+      "e164": "5547999999999"
+    },
+    "email": "contato@docebagunca.com.br",
+    "whatsapp": {
+      "baseUrl": "https://wa.me",
+      "quoteMessage": "Olá! Gostaria de um orçamento para a minha festa."
+    }
+  },
+  "social": {
+    "whatsapp": {
+      "ariaLabel": "WhatsApp"
+    },
+    "instagram": {
+      "url": "https://instagram.com/docebagunca",
+      "handle": "@docebagunca",
+      "ariaLabel": "Instagram"
+    }
+  },
+  "nav": {
+    "header": [
+      { "label": "Sobre", "href": "#sobre" },
+      { "label": "Acervo", "href": "#acervo" },
+      { "label": "Como funciona", "href": "#orcamentos" },
+      { "label": "Galeria", "href": "#galeria" }
+    ],
+    "footer": [
+      { "label": "Sobre", "href": "#sobre" },
+      { "label": "Acervo", "href": "#acervo" },
+      { "label": "Galeria", "href": "#galeria" }
+    ]
+  },
+  "ctas": {
+    "hero": {
+      "label": "Pedir orçamento"
+    },
+    "orcamentos": {
+      "label": "Orçamentos"
+    }
+  },
+  "footer": {
+    "whatsappLabel": "WhatsApp: (47) 99999-9999"
+  }
+}
