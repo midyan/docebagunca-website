@@ -88,11 +88,79 @@ export async function applyClip(buffer, clip) {
   return buffer;
 }
 
+const STYLE_ID = "visual-compare-injected";
+
+async function resetCaptureStyles(page) {
+  await page.evaluate((id) => document.getElementById(id)?.remove(), STYLE_ID);
+}
+
+async function applyCaptureStyles(page, entry) {
+  await resetCaptureStyles(page);
+  const rules = [
+    "* { animation: none !important; transition: none !important; }",
+    ".skip-link { display: none !important; }",
+  ];
+  if (entry.hideHeader) {
+    rules.push(".site-header { display: none !important; }");
+  }
+  if (rules.length) {
+    await page.addStyleTag({ content: rules.join("\n"), id: STYLE_ID });
+  }
+}
+
+async function scrollForEntry(page, entry) {
+  if (typeof entry.scrollY === "number") {
+    await page.evaluate((y) => window.scrollTo(0, y), entry.scrollY);
+    return;
+  }
+  if (!entry.scrollSelector) return;
+
+  if (entry.scrollBlock === "galeria-bottom" || entry.scrollBlock === "section-bottom") {
+    await page.evaluate((sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY + el.offsetHeight - window.innerHeight;
+      window.scrollTo(0, Math.max(0, y));
+    }, entry.scrollSelector);
+    return;
+  }
+
+  if (entry.scrollBlock === "section-top") {
+    await page.evaluate((sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, Math.round(y));
+    }, entry.scrollSelector);
+    await page.waitForTimeout(80);
+    return;
+  }
+
+  await page.evaluate(
+    ({ sel, block }) => {
+      document.querySelector(sel)?.scrollIntoView({ block: block || "start", inline: "nearest" });
+    },
+    { sel: entry.scrollSelector, block: entry.scrollBlock ?? "start" },
+  );
+}
+
 /**
  * @param {import('playwright').Page} page
- * @param {{ selector?: string, selectors?: string[], clip?: object }} entry
+ * @param {{ capture?: string, selector?: string, selectors?: string[], clip?: object, hideHeader?: boolean, scrollY?: number, scrollSelector?: string, scrollBlock?: string }} entry
  */
 export async function captureManifestEntry(page, entry) {
+  const useViewport = entry.capture === "viewport" || (!entry.selector && !entry.selectors?.length);
+
+  if (useViewport) {
+    await applyCaptureStyles(page, entry);
+    await scrollForEntry(page, entry);
+    await page.waitForTimeout(200);
+    const buffer = await page.screenshot({ type: "png", animations: "disabled" });
+    await resetCaptureStyles(page);
+    return buffer;
+  }
+
+  await applyCaptureStyles(page, entry);
   let buffer;
   if (entry.selectors?.length) {
     const parts = [];
@@ -103,7 +171,8 @@ export async function captureManifestEntry(page, entry) {
   } else if (entry.selector) {
     buffer = await screenshotElement(page, entry.selector);
   } else {
-    throw new Error(`Entry ${entry.id} needs selector or selectors`);
+    throw new Error(`Entry ${entry.id} needs capture viewport or selector(s)`);
   }
+  await resetCaptureStyles(page);
   return applyClip(buffer, entry.clip);
 }

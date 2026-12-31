@@ -1,4 +1,12 @@
 /* Doce Bagunça — marketing site */
+@font-face {
+  font-family: "Canva Display";
+  src: url("../assets/fonts/canva-display.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --cream: #fff9f0;
   --cream-deep: #fdf8ee;
@@ -22,10 +30,13 @@
   --radius-md: 1.25rem;
   --radius-sm: 0.75rem;
   --header-height: 4.5rem;
-  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-display: "Canva Display", "Baloo 2", "Fredoka", system-ui, sans-serif;
+  --font-nav: "Nunito", system-ui, sans-serif;
+  --layout-max: 1240px;
+  --header-stack: 9.125rem;
   --font-body: "Nunito", system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
-  --container: min(1120px, 92vw);
+  --container: min(var(--layout-max), 92vw);
 }
 
 *,
@@ -102,7 +113,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--cream);
+  background: var(--white);
 }
 
 .top-bar {
@@ -158,9 +169,9 @@ a:hover {
 }
 
 .logo__mark {
-  border-radius: 8px;
+  border-radius: 0;
   object-fit: contain;
-  background: linear-gradient(135deg, #fad2c8, #d5e5e8, #f5e6a8);
+  background: transparent;
 }
 
 .nav__list {
@@ -173,11 +184,12 @@ a:hover {
 }
 
 .nav__link {
+  font-family: var(--font-nav);
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--text-dark);
+  color: #5a4f4a;
   text-decoration: none;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .nav__link:hover,
@@ -311,7 +323,7 @@ a:hover {
 .hero {
   position: relative;
   padding: clamp(2rem, 6vw, 4rem) 0 clamp(3rem, 8vw, 5rem);
-  background: var(--cream-deep);
+  background: #fff8f0;
   overflow: hidden;
 }
 
@@ -356,17 +368,19 @@ a:hover {
   position: relative;
   z-index: 1;
   width: 100%;
-  border-radius: var(--radius-lg);
+  border-radius: 2.35rem;
   object-fit: cover;
-  aspect-ratio: 5 / 6;
+  object-position: 52% 8%;
+  aspect-ratio: 4 / 5;
   background: linear-gradient(145deg, #fad2c8 0%, #e8e4f5 50%, #d5e5e8 100%);
 }
 
 .hero__mascots {
   position: absolute;
-  left: 5%;
-  bottom: 8%;
-  opacity: 0.9;
+  right: 3%;
+  bottom: 4%;
+  opacity: 0.95;
+  filter: hue-rotate(55deg) saturate(0.85);
 }
 
 .hero__mascots img {
@@ -660,8 +674,20 @@ a:hover {
   text-align: center;
 }
 
+.logo--footer {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.logo--footer .logo__mark {
+  width: 48px;
+  height: 48px;
+}
+
 .logo--footer .logo__text {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
+  line-height: 1.1;
 }
 
 /* Responsive */
@@ -764,5 +790,204 @@ a:hover {
 
   .footer__brand {
     grid-column: auto;
+  }
+}
+
+/* 1400px — align with Canva reference frames */
+@media (min-width: 1350px) {
+  body {
+    font-size: 1.05rem;
+  }
+
+  .top-bar {
+    padding: 0.42rem 0;
+  }
+
+  .header-main {
+    padding: 1.05rem 0;
+    background: var(--white);
+  }
+
+  .header-rule {
+    height: 4px;
+    background: #f0bcb6;
+  }
+
+  .logo__text {
+    font-size: 1.5rem;
+    color: #9a86c4;
+  }
+
+  .nav__list {
+    gap: 2.25rem;
+  }
+
+  #inicio.hero {
+    min-height: calc(900px - var(--header-stack));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .hero__grid {
+    gap: 3.5rem;
+  }
+
+  .hero__title {
+    font-size: 2.65rem;
+    line-height: 1.08;
+    color: #9480c8;
+    max-width: 16ch;
+  }
+
+  .hero__lead {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: #5c5c5c;
+  }
+
+  .hero__frame::before {
+    inset: 10% -5% -6% 10%;
+    border-radius: 2.35rem;
+    background: #f8e9a8;
+  }
+
+  .btn--primary {
+    background: #9480c8;
+    padding: 0.9rem 2rem;
+  }
+
+  #sobre.sobre {
+    min-height: 900px;
+    display: flex;
+    align-items: center;
+    padding: 3.5rem 0;
+  }
+
+  .sobre__band {
+    top: 42%;
+    height: 22%;
+    background: #f8d9e2;
+  }
+
+  .sobre__collage {
+    min-height: 34rem;
+  }
+
+  .sobre__photo--main {
+    width: 92%;
+    aspect-ratio: 16 / 10;
+    border-radius: 1.75rem;
+  }
+
+  .sobre__photo--secondary {
+    width: 48%;
+    bottom: 4%;
+    left: 0;
+    right: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 1.75rem;
+  }
+
+  .sobre__mascot--pink {
+    left: -2%;
+    top: 50%;
+  }
+
+  .sobre__mascot--yellow {
+    left: 42%;
+    bottom: 6%;
+  }
+
+  .sobre__mascot--blue {
+    right: 6%;
+    top: 18%;
+  }
+
+  .section-title {
+    font-size: 2.85rem;
+    color: #4a423b;
+  }
+
+  #acervo.acervo {
+    min-height: 900px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.75rem 0 3rem;
+    background: #f0ecfb;
+    box-shadow: 0 -1px 0 #f0ecfb;
+  }
+
+  .product-card__title {
+    font-family: var(--font-nav);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: #9a86c4;
+    background: #fffaf2;
+  }
+
+  .display-title {
+    font-size: 2rem;
+    color: #9a86c4;
+  }
+
+  #galeria.galeria {
+    min-height: 1700px;
+    padding: 3rem 0 4rem;
+    background: #fdf8ee;
+  }
+
+  .galeria__grid {
+    gap: 0.85rem;
+  }
+
+  #orcamentos.orcamentos {
+    min-height: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ebe4f8;
+    padding: 0;
+  }
+
+  .orcamentos__card {
+    padding: 4.5rem 3rem 5rem;
+    max-width: 920px;
+    border-radius: 2.25rem;
+    background: #fffaf2;
+  }
+
+  .orcamentos__title {
+    font-size: 2.15rem;
+    max-width: 22ch;
+    color: #9a86c4;
+  }
+
+  .orcamentos__text {
+    display: none;
+  }
+
+  .btn--orcamentos {
+    background: #d9dcb8;
+    color: #4a4a4a;
+    margin-top: 1.5rem;
+  }
+
+  .orcamentos__mascots {
+    right: 2rem;
+    bottom: 1.25rem;
+  }
+
+  .site-footer {
+    min-height: auto;
+    padding: 4.5rem 0 3rem;
+    background: #fdf8f0;
+  }
+
+  .footer__grid {
+    align-items: start;
+    max-width: var(--layout-max);
   }
 }

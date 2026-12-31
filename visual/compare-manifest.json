@@ -6,45 +6,62 @@
     {
       "id": "page-01",
       "reference": "visual/reference/page-01.png",
-      "selectors": [".site-header", "#inicio"],
+      "capture": "viewport",
+      "scrollY": 0,
       "maxDiffPercent": 1.0
     },
     {
       "id": "page-02",
       "reference": "visual/reference/page-02.png",
-      "selector": "#sobre",
+      "capture": "viewport",
+      "hideHeader": true,
+      "scrollSelector": "#sobre",
+      "scrollBlock": "section-top",
       "maxDiffPercent": 1.0
     },
     {
       "id": "page-03",
       "reference": "visual/reference/page-03.png",
-      "selector": "#acervo",
+      "capture": "viewport",
+      "hideHeader": true,
+      "scrollSelector": "#acervo",
+      "scrollBlock": "section-top",
       "maxDiffPercent": 1.0
     },
     {
       "id": "page-04",
       "reference": "visual/reference/page-04.png",
-      "selector": "#galeria",
-      "clip": { "region": "topHalf" },
+      "capture": "viewport",
+      "hideHeader": true,
+      "scrollSelector": "#galeria",
+      "scrollBlock": "section-top",
       "maxDiffPercent": 1.0
     },
     {
       "id": "page-05",
       "reference": "visual/reference/page-05.png",
-      "selector": "#galeria",
-      "clip": { "region": "bottomHalf" },
+      "capture": "viewport",
+      "hideHeader": true,
+      "scrollSelector": "#galeria",
+      "scrollBlock": "galeria-bottom",
       "maxDiffPercent": 1.0
     },
     {
       "id": "page-06",
       "reference": "visual/reference/page-06.png",
-      "selector": "#orcamentos",
+      "capture": "viewport",
+      "hideHeader": true,
+      "scrollSelector": "#orcamentos",
+      "scrollBlock": "section-top",
       "maxDiffPercent": 1.0
     },
     {
       "id": "page-07",
       "reference": "visual/reference/page-07.png",
-      "selector": ".site-footer",
+      "capture": "viewport",
+      "hideHeader": true,
+      "scrollSelector": ".site-footer",
+      "scrollBlock": "section-bottom",
       "maxDiffPercent": 1.0
     }
   ]

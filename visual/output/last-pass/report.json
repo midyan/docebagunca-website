@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-12-31T02:44:20.867Z",
+  "viewport": {
+    "width": 1400,
+    "height": 900
+  },
+  "pixelmatchThreshold": 0.1,
+  "results": [
+    {
+      "id": "page-01",
+      "diffPixels": 640150,
+      "diffPercent": 50.8056,
+      "maxDiffPercent": 1,
+      "pass": false,
+      "paths": {
+        "reference": "visual/reference/page-01.png",
+        "actual": "visual/output/latest/page-01.png",
+        "diff": "visual/output/diffs/page-01-diff.png"
+      }
+    },
+    {
+      "id": "page-02",
+      "diffPixels": 494320,
+      "diffPercent": 39.2317,
+      "maxDiffPercent": 1,
+      "pass": false,
+      "paths": {
+        "reference": "visual/reference/page-02.png",
+        "actual": "visual/output/latest/page-02.png",
+        "diff": "visual/output/diffs/page-02-diff.png"
+      }
+    },
+    {
+      "id": "page-03",
+      "diffPixels": 533817,
+      "diffPercent": 42.3664,
+      "maxDiffPercent": 1,
+      "pass": false,
+      "paths": {
+        "reference": "visual/reference/page-03.png",
+        "actual": "visual/output/latest/page-03.png",
+        "diff": "visual/output/diffs/page-03-diff.png"
+      }
+    },
+    {
+      "id": "page-04",
+      "diffPixels": 770048,
+      "diffPercent": 61.1149,
+      "maxDiffPercent": 1,
+      "pass": false,
+      "paths": {
+        "reference": "visual/reference/page-04.png",
+        "actual": "visual/output/latest/page-04.png",
+        "diff": "visual/output/diffs/page-04-diff.png"
+      }
+    },
+    {
+      "id": "page-05",
+      "diffPixels": 808377,
+      "diffPercent": 64.1569,
+      "maxDiffPercent": 1,
+      "pass": false,
+      "paths": {
+        "reference": "visual/reference/page-05.png",
+        "actual": "visual/output/latest/page-05.png",
+        "diff": "visual/output/diffs/page-05-diff.png"
+      }
+    },
+    {
+      "id": "page-06",
+      "diffPixels": 281568,
+      "diffPercent": 22.3467,
+      "maxDiffPercent": 1,
+      "pass": false,
+      "paths": {
+        "reference": "visual/reference/page-06.png",
+        "actual": "visual/output/latest/page-06.png",
+        "diff": "visual/output/diffs/page-06-diff.png"
+      }
+    },
+    {
+      "id": "page-07",
+      "diffPixels": 252905,
+      "diffPercent": 20.0718,
+      "maxDiffPercent": 1,
+      "pass": false,
+      "paths": {
+        "reference": "visual/reference/page-07.png",
+        "actual": "visual/output/latest/page-07.png",
+        "diff": "visual/output/diffs/page-07-diff.png"
+      }
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 0,
+    "failed": 7,
+    "errors": 0
+  }
+}
