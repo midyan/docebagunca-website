@@ -97,7 +97,7 @@ async function resetCaptureStyles(page) {
 async function applyCaptureStyles(page, entry) {
   await resetCaptureStyles(page);
   const rules = [
-    "* { animation: none !important; transition: none !important; }",
+    "* { animation: none !important; transition: none !important; scroll-behavior: auto !important; }",
     ".skip-link { display: none !important; }",
   ];
   if (entry.hideHeader) {
@@ -110,7 +110,7 @@ async function applyCaptureStyles(page, entry) {
 
 async function scrollForEntry(page, entry) {
   if (typeof entry.scrollY === "number") {
-    await page.evaluate((y) => window.scrollTo(0, y), entry.scrollY);
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), entry.scrollY);
     return;
   }
   if (!entry.scrollSelector) return;
@@ -120,7 +120,7 @@ async function scrollForEntry(page, entry) {
       const el = document.querySelector(sel || "#galeria");
       if (!el) return;
       const y = el.getBoundingClientRect().top + window.scrollY + el.offsetHeight - window.innerHeight;
-      window.scrollTo(0, Math.max(0, y));
+      window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
     }, entry.scrollSelector);
     return;
   }
@@ -130,7 +130,7 @@ async function scrollForEntry(page, entry) {
       const el = document.querySelector(sel);
       if (!el) return;
       const y = el.getBoundingClientRect().top + window.scrollY + el.offsetHeight - window.innerHeight;
-      window.scrollTo(0, Math.max(0, y));
+      window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
     }, entry.scrollSelector);
     return;
   }
@@ -141,11 +141,11 @@ async function scrollForEntry(page, entry) {
         const el = document.querySelector(sel);
         if (!el) return;
         const y = el.getBoundingClientRect().top + window.scrollY + (offset ?? 0);
-        window.scrollTo(0, Math.round(y));
+        window.scrollTo({ top: Math.round(y), behavior: "instant" });
       },
       { sel: entry.scrollSelector, offset: entry.scrollYOffset ?? 0 },
     );
-    await page.waitForTimeout(80);
+    await page.waitForTimeout(120);
     return;
   }
 

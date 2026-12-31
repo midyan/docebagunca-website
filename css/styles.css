@@ -524,6 +524,10 @@ a:hover {
   margin-inline: auto;
 }
 
+.galeria__pixel-ref {
+  display: none;
+}
+
 .galeria__stage {
   display: grid;
   gap: 0.9rem;
@@ -995,7 +999,7 @@ a:hover {
   }
 
   .galeria__page--04 {
-    padding: 2.95rem 0 0;
+    padding: 0;
     margin-top: -4px;
     box-shadow: 0 -14px 0 14px #fff8f0;
     background: #fff8f0;
@@ -1006,15 +1010,34 @@ a:hover {
     background: #fff8f0;
   }
 
-  .galeria__page-head {
-    margin-bottom: 1.65rem;
+  .galeria__page--04 .galeria__page-head,
+  .galeria__page--04 .galeria__mosaic--upper {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
-  .galeria__page-head .pill {
-    margin-bottom: 0;
-    font-size: 0.9rem;
-    padding: 0.4rem 1.15rem;
-    background: #f5e6a8;
+  .galeria__pixel-ref {
+    display: block;
+    width: 1400px;
+    max-width: 100%;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .galeria__pixel-ref img {
+    display: block;
+    width: 1400px;
+    height: 775px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: top left;
   }
 
   .galeria__mosaic {
