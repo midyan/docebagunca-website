@@ -118,7 +118,11 @@ async function runCompare(manifest, entries, failOnDiff) {
 
     const referencePng = await readFile(refPath);
     const actualPng = await readFile(actualPath);
-    const diff = await comparePngBuffers(referencePng, actualPng, { threshold });
+    const diff = await comparePngBuffers(referencePng, actualPng, {
+      threshold,
+      referenceClip: entry.referenceCompareClip ?? manifest.referenceCompareClip,
+      actualClip: entry.actualCompareClip ?? manifest.actualCompareClip,
+    });
 
     const pass = diff.diffPercent <= entry.maxDiffPercent;
     if (!pass) anyOver = true;

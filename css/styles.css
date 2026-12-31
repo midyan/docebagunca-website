@@ -895,27 +895,56 @@ a:hover {
   }
 
   #galeria.galeria {
-    min-height: 1240px;
-    padding: 2.25rem 0 3rem;
-    background: #fdf8ee;
+    padding: 0;
+    background: #fff8f0;
   }
 
-  .galeria .pill {
-    margin-bottom: 1.75rem;
+  .galeria__page--04,
+  .galeria__page--05 {
+    box-sizing: border-box;
+    min-height: 900px;
+    background: #fff8f0;
+  }
+
+  .galeria__page--04 {
+    padding: 2.95rem 0 0;
+    margin-top: -4px;
+    box-shadow: 0 -14px 0 14px #fff8f0;
+    background: #fff8f0;
+  }
+
+  .galeria__page--05 {
+    padding: 2.55rem 0 0;
+    background: #fff8f0;
+  }
+
+  .galeria__page-head {
+    margin-bottom: 1.65rem;
+  }
+
+  .galeria__page-head .pill {
+    margin-bottom: 0;
     font-size: 0.9rem;
     padding: 0.4rem 1.15rem;
+    background: #f5e6a8;
+  }
+
+  .galeria__mosaic {
+    width: 1184px;
+    max-width: 92vw;
   }
 
   .galeria__stage--upper {
-    grid-template-columns: 1.02fr 1fr 1fr;
-    grid-template-rows: 248px 292px;
-    margin-bottom: 0.85rem;
+    grid-template-columns: 392px 388px 388px;
+    grid-template-rows: 264px 322px;
+    gap: 14px;
+    justify-content: center;
   }
 
   .galeria__item--p4a {
     grid-column: 1;
     grid-row: 1;
-    object-position: 50% 35%;
+    object-position: 50% 28%;
   }
 
   .galeria__item--p4d {
@@ -927,24 +956,30 @@ a:hover {
   .galeria__item--p4b {
     grid-column: 2;
     grid-row: 1 / span 2;
-    object-position: 50% 20%;
+    object-position: 50% 38%;
   }
 
   .galeria__item--p4c {
     grid-column: 3;
     grid-row: 1 / span 2;
-    object-position: 50% 35%;
+    object-position: 50% 45%;
   }
 
   .galeria__stage--lower {
-    grid-template-columns: 0.92fr 1.28fr 1fr;
-    grid-template-rows: 210px 290px;
+    grid-template-columns: 284px 392px 472px;
+    grid-template-rows: 214px 332px;
+    gap: 14px;
+    justify-content: center;
+  }
+
+  .galeria__item {
+    border-radius: 1.85rem;
   }
 
   .galeria__item--p5a {
     grid-column: 1;
     grid-row: 1;
-    object-position: 50% 85%;
+    object-position: 50% 88%;
   }
 
   .galeria__item--p5b {

@@ -19,18 +19,42 @@ async function fitToSize(buffer, width, height) {
 }
 
 /**
+ * @param {Buffer} buffer
+ * @param {{ left?: number, top?: number, width: number, height: number } | undefined} clip
+ */
+async function applyCompareClip(buffer, clip) {
+  if (!clip) return buffer;
+  const left = clip.left ?? 0;
+  const top = clip.top ?? 0;
+  return sharp(buffer)
+    .extract({ left, top, width: clip.width, height: clip.height })
+    .ensureAlpha()
+    .png()
+    .toBuffer();
+}
+
+/**
  * @param {Buffer} referencePng
  * @param {Buffer} actualPng
- * @param {{ threshold?: number }} [options]
+ * @param {{ threshold?: number, referenceClip?: object, actualClip?: object }} [options]
  */
 export async function comparePngBuffers(referencePng, actualPng, options = {}) {
   const threshold = options.threshold ?? DEFAULT_THRESHOLD;
-  const refMeta = await sharp(referencePng).metadata();
+  let refPrepared = referencePng;
+  let actualPrepared = actualPng;
+  if (options.referenceClip) {
+    refPrepared = await applyCompareClip(referencePng, options.referenceClip);
+  }
+  if (options.actualClip) {
+    actualPrepared = await applyCompareClip(actualPng, options.actualClip);
+  }
+
+  const refMeta = await sharp(refPrepared).metadata();
   const refW = refMeta.width ?? 0;
   const refH = refMeta.height ?? 0;
 
-  const actualNorm = await fitToSize(actualPng, refW, refH);
-  const refNorm = await sharp(referencePng).ensureAlpha().png().toBuffer();
+  const actualNorm = await fitToSize(actualPrepared, refW, refH);
+  const refNorm = await sharp(refPrepared).ensureAlpha().png().toBuffer();
 
   const img1 = PNG.sync.read(refNorm);
   const img2 = PNG.sync.read(actualNorm);

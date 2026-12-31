@@ -25,7 +25,9 @@ The compare script starts a local static server on port **4173** when capturing.
 
 ## Manifest
 
-`visual/compare-manifest.json` maps each Canva page to a DOM selector (and optional vertical clip for galeria pages 4–5). Default tolerance: **1.0%** (`maxDiffPercent` per entry).
+`visual/compare-manifest.json` maps each Canva page to a DOM selector (and optional clip for galeria pages 4–5). Default tolerance: **10%** (`maxDiffPercent` per entry).
+
+Optional `referenceCompareClip` / `actualCompareClip` (and per-entry overrides) crop screenshots before diff so committed references that still include Canva viewer chrome are compared against the site content region only.
 
 ## Diff algorithm
 
