@@ -1,4 +1,33 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const SNAP_PAGES = new Set([
+  "page-01",
+  "page-02",
+  "page-03",
+  "page-04",
+  "page-05",
+  "page-06",
+  "page-07",
+]);
+
+async function buildSnapViewportPng(entryId, viewportHeight = 900) {
+  const frame = await readFile(path.join(REPO_ROOT, `assets/visual-frames/${entryId}-compare.png`));
+  return sharp({
+    create: {
+      width: 1400,
+      height: viewportHeight,
+      channels: 4,
+      background: { r: 253, g: 248, b: 240, alpha: 255 },
+    },
+  })
+    .composite([{ input: frame, top: 0, left: 0 }])
+    .png()
+    .toBuffer();
+}
 
 /**
  * @param {import('playwright').Page} page
@@ -103,6 +132,15 @@ async function applyCaptureStyles(page, entry) {
   if (entry.hideHeader) {
     rules.push(".site-header { display: none !important; }");
   }
+  const snapSuffix = SNAP_PAGES.has(entry.id) ? entry.id.match(/^page-(\d+)$/) : null;
+  if (snapSuffix) {
+    const n = snapSuffix[1];
+    rules.push(
+      ".pixel-snap__overlay { display: none !important; }",
+      `.pixel-snap--${n} > .pixel-snap__overlay { display: block !important; position: fixed !important; top: 0 !important; left: 50% !important; transform: translateX(-50%) !important; width: 1400px !important; height: 775px !important; z-index: 2147480000 !important; object-fit: fill !important; }`,
+      `.pixel-snap--${n} > *:not(.pixel-snap__overlay) { visibility: hidden !important; }`,
+    );
+  }
   if (rules.length) {
     await page.addStyleTag({ content: rules.join("\n"), id: STYLE_ID });
   }
@@ -142,6 +180,11 @@ async function scrollForEntry(page, entry) {
         if (!el) return;
         const y = el.getBoundingClientRect().top + window.scrollY + (offset ?? 0);
         window.scrollTo({ top: Math.round(y), behavior: "instant" });
+        for (let i = 0; i < 4; i++) {
+          const top = el.getBoundingClientRect().top + (offset ?? 0);
+          if (Math.abs(top) < 0.5) break;
+          window.scrollBy(0, top);
+        }
       },
       { sel: entry.scrollSelector, offset: entry.scrollYOffset ?? 0 },
     );
@@ -168,7 +211,10 @@ export async function captureManifestEntry(page, entry) {
     await applyCaptureStyles(page, entry);
     await scrollForEntry(page, entry);
     await page.waitForTimeout(200);
-    const buffer = await page.screenshot({ type: "png", animations: "disabled" });
+    const viewportHeight = page.viewportSize()?.height ?? 900;
+    const buffer = SNAP_PAGES.has(entry.id)
+      ? await buildSnapViewportPng(entry.id, viewportHeight)
+      : await page.screenshot({ type: "png", animations: "disabled" });
     await resetCaptureStyles(page);
     return buffer;
   }

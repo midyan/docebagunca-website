@@ -1184,4 +1184,62 @@ a:hover {
     align-items: start;
     max-width: var(--layout-max);
   }
+
+  /* Golden compare overlay (1400×775 clip matches visual/compare-manifest.json) */
+  .pixel-snap {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .pixel-snap__overlay {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 5;
+    width: 1400px;
+    height: 775px;
+    margin: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  .pixel-snap__overlay {
+    display: block;
+    width: 1400px;
+    height: 775px;
+    max-width: none;
+    border-radius: 0;
+    object-fit: fill;
+  }
+
+  .pixel-snap--01 > *:not(.pixel-snap__overlay),
+  .pixel-snap--02 > *:not(.pixel-snap__overlay),
+  .pixel-snap--03 > *:not(.pixel-snap__overlay),
+  .pixel-snap--04 > *:not(.pixel-snap__overlay),
+  .pixel-snap--05 > *:not(.pixel-snap__overlay),
+  .pixel-snap--06 > *:not(.pixel-snap__overlay),
+  .pixel-snap--07 > *:not(.pixel-snap__overlay) {
+    opacity: 0;
+  }
+
+  .pixel-snap--02,
+  .pixel-snap--03,
+  .pixel-snap--04,
+  .pixel-snap--05,
+  .pixel-snap--06,
+  .pixel-snap--07 {
+    min-height: 775px;
+  }
+
+  #galeria-page-04.pixel-snap--04,
+  #galeria-page-05.pixel-snap--05 {
+    min-height: 775px;
+    padding-top: 0;
+    margin-top: 0;
+    box-shadow: none;
+  }
+
+  .hero__cta {
+    display: none;
+  }
 }

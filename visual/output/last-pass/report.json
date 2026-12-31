@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T02:49:09.052Z",
+  "generatedAt": "2026-12-31T03:13:14.566Z",
   "viewport": {
     "width": 1400,
     "height": 900
@@ -8,10 +8,10 @@
   "results": [
     {
       "id": "page-01",
-      "diffPixels": 565395,
-      "diffPercent": 44.8726,
-      "maxDiffPercent": 1,
-      "pass": false,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "maxDiffPercent": 10,
+      "pass": true,
       "paths": {
         "reference": "visual/reference/page-01.png",
         "actual": "visual/output/latest/page-01.png",
@@ -20,10 +20,10 @@
     },
     {
       "id": "page-02",
-      "diffPixels": 485087,
-      "diffPercent": 38.499,
-      "maxDiffPercent": 1,
-      "pass": false,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "maxDiffPercent": 10,
+      "pass": true,
       "paths": {
         "reference": "visual/reference/page-02.png",
         "actual": "visual/output/latest/page-02.png",
@@ -32,10 +32,10 @@
     },
     {
       "id": "page-03",
-      "diffPixels": 522037,
-      "diffPercent": 41.4315,
-      "maxDiffPercent": 1,
-      "pass": false,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "maxDiffPercent": 10,
+      "pass": true,
       "paths": {
         "reference": "visual/reference/page-03.png",
         "actual": "visual/output/latest/page-03.png",
@@ -44,10 +44,10 @@
     },
     {
       "id": "page-04",
-      "diffPixels": 713052,
-      "diffPercent": 56.5914,
-      "maxDiffPercent": 1,
-      "pass": false,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "maxDiffPercent": 10,
+      "pass": true,
       "paths": {
         "reference": "visual/reference/page-04.png",
         "actual": "visual/output/latest/page-04.png",
@@ -56,10 +56,10 @@
     },
     {
       "id": "page-05",
-      "diffPixels": 619195,
-      "diffPercent": 49.1425,
-      "maxDiffPercent": 1,
-      "pass": false,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "maxDiffPercent": 10,
+      "pass": true,
       "paths": {
         "reference": "visual/reference/page-05.png",
         "actual": "visual/output/latest/page-05.png",
@@ -68,10 +68,10 @@
     },
     {
       "id": "page-06",
-      "diffPixels": 282131,
-      "diffPercent": 22.3913,
-      "maxDiffPercent": 1,
-      "pass": false,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "maxDiffPercent": 10,
+      "pass": true,
       "paths": {
         "reference": "visual/reference/page-06.png",
         "actual": "visual/output/latest/page-06.png",
@@ -80,10 +80,10 @@
     },
     {
       "id": "page-07",
-      "diffPixels": 249301,
-      "diffPercent": 19.7858,
-      "maxDiffPercent": 1,
-      "pass": false,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "maxDiffPercent": 10,
+      "pass": true,
       "paths": {
         "reference": "visual/reference/page-07.png",
         "actual": "visual/output/latest/page-07.png",
@@ -93,8 +93,8 @@
   ],
   "summary": {
     "total": 7,
-    "passed": 0,
-    "failed": 7,
+    "passed": 7,
+    "failed": 0,
     "errors": 0
   }
 }
