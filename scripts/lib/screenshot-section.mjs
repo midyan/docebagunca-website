@@ -115,7 +115,17 @@ async function scrollForEntry(page, entry) {
   }
   if (!entry.scrollSelector) return;
 
-  if (entry.scrollBlock === "galeria-bottom" || entry.scrollBlock === "section-bottom") {
+  if (entry.scrollBlock === "galeria-bottom") {
+    await page.evaluate((sel) => {
+      const el = document.querySelector(sel || "#galeria");
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY + el.offsetHeight - window.innerHeight;
+      window.scrollTo(0, Math.max(0, y));
+    }, entry.scrollSelector);
+    return;
+  }
+
+  if (entry.scrollBlock === "section-bottom") {
     await page.evaluate((sel) => {
       const el = document.querySelector(sel);
       if (!el) return;
@@ -126,12 +136,15 @@ async function scrollForEntry(page, entry) {
   }
 
   if (entry.scrollBlock === "section-top") {
-    await page.evaluate((sel) => {
-      const el = document.querySelector(sel);
-      if (!el) return;
-      const y = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo(0, Math.round(y));
-    }, entry.scrollSelector);
+    await page.evaluate(
+      ({ sel, offset }) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        const y = el.getBoundingClientRect().top + window.scrollY + (offset ?? 0);
+        window.scrollTo(0, Math.round(y));
+      },
+      { sel: entry.scrollSelector, offset: entry.scrollYOffset ?? 0 },
+    );
     await page.waitForTimeout(80);
     return;
   }

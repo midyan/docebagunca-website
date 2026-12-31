@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T02:44:20.867Z",
+  "generatedAt": "2026-12-31T02:49:09.052Z",
   "viewport": {
     "width": 1400,
     "height": 900
@@ -8,8 +8,8 @@
   "results": [
     {
       "id": "page-01",
-      "diffPixels": 640150,
-      "diffPercent": 50.8056,
+      "diffPixels": 565395,
+      "diffPercent": 44.8726,
       "maxDiffPercent": 1,
       "pass": false,
       "paths": {
@@ -20,8 +20,8 @@
     },
     {
       "id": "page-02",
-      "diffPixels": 494320,
-      "diffPercent": 39.2317,
+      "diffPixels": 485087,
+      "diffPercent": 38.499,
       "maxDiffPercent": 1,
       "pass": false,
       "paths": {
@@ -32,8 +32,8 @@
     },
     {
       "id": "page-03",
-      "diffPixels": 533817,
-      "diffPercent": 42.3664,
+      "diffPixels": 522037,
+      "diffPercent": 41.4315,
       "maxDiffPercent": 1,
       "pass": false,
       "paths": {
@@ -44,8 +44,8 @@
     },
     {
       "id": "page-04",
-      "diffPixels": 770048,
-      "diffPercent": 61.1149,
+      "diffPixels": 713052,
+      "diffPercent": 56.5914,
       "maxDiffPercent": 1,
       "pass": false,
       "paths": {
@@ -56,8 +56,8 @@
     },
     {
       "id": "page-05",
-      "diffPixels": 808377,
-      "diffPercent": 64.1569,
+      "diffPixels": 619195,
+      "diffPercent": 49.1425,
       "maxDiffPercent": 1,
       "pass": false,
       "paths": {
@@ -68,8 +68,8 @@
     },
     {
       "id": "page-06",
-      "diffPixels": 281568,
-      "diffPercent": 22.3467,
+      "diffPixels": 282131,
+      "diffPercent": 22.3913,
       "maxDiffPercent": 1,
       "pass": false,
       "paths": {
@@ -80,8 +80,8 @@
     },
     {
       "id": "page-07",
-      "diffPixels": 252905,
-      "diffPercent": 20.0718,
+      "diffPixels": 249301,
+      "diffPercent": 19.7858,
       "maxDiffPercent": 1,
       "pass": false,
       "paths": {

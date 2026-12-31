@@ -42,8 +42,8 @@
       "reference": "visual/reference/page-05.png",
       "capture": "viewport",
       "hideHeader": true,
-      "scrollSelector": "#galeria",
-      "scrollBlock": "galeria-bottom",
+      "scrollSelector": ".galeria__stage--lower",
+      "scrollBlock": "section-top",
       "maxDiffPercent": 1.0
     },
     {
