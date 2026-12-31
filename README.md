@@ -10,6 +10,10 @@ python3 -m http.server 8080
 
 Abra [http://localhost:8080](http://localhost:8080).
 
+## Regressão visual
+
+Comparação pixel a pixel com referências Canva: ver [docs/VISUAL-REGRESSION.md](docs/VISUAL-REGRESSION.md) (`pnpm visual:compare`).
+
 ## Publicar na Vercel (projeto novo)
 
 Não use o projeto Vercel do **docebagunca-contract-maker**. Crie um projeto separado:

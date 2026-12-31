@@ -1,0 +1,51 @@
+{
+  "viewport": { "width": 1400, "height": 900 },
+  "baseUrl": "http://127.0.0.1:4173",
+  "pixelmatchThreshold": 0.1,
+  "entries": [
+    {
+      "id": "page-01",
+      "reference": "visual/reference/page-01.png",
+      "selectors": [".site-header", "#inicio"],
+      "maxDiffPercent": 1.0
+    },
+    {
+      "id": "page-02",
+      "reference": "visual/reference/page-02.png",
+      "selector": "#sobre",
+      "maxDiffPercent": 1.0
+    },
+    {
+      "id": "page-03",
+      "reference": "visual/reference/page-03.png",
+      "selector": "#acervo",
+      "maxDiffPercent": 1.0
+    },
+    {
+      "id": "page-04",
+      "reference": "visual/reference/page-04.png",
+      "selector": "#galeria",
+      "clip": { "region": "topHalf" },
+      "maxDiffPercent": 1.0
+    },
+    {
+      "id": "page-05",
+      "reference": "visual/reference/page-05.png",
+      "selector": "#galeria",
+      "clip": { "region": "bottomHalf" },
+      "maxDiffPercent": 1.0
+    },
+    {
+      "id": "page-06",
+      "reference": "visual/reference/page-06.png",
+      "selector": "#orcamentos",
+      "maxDiffPercent": 1.0
+    },
+    {
+      "id": "page-07",
+      "reference": "visual/reference/page-07.png",
+      "selector": ".site-footer",
+      "maxDiffPercent": 1.0
+    }
+  ]
+}
