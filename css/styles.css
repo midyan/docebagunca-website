@@ -808,6 +808,10 @@ a:hover {
     color: #5c5c5c;
   }
 
+  .hero__cta {
+    display: none;
+  }
+
   .hero__frame::before {
     inset: 10% -5% -6% 10%;
     border-radius: 2.35rem;
@@ -966,8 +970,8 @@ a:hover {
   }
 
   .galeria__stage--lower {
-    grid-template-columns: 284px 392px 472px;
-    grid-template-rows: 214px 332px;
+    grid-template-columns: 280px 396px 478px;
+    grid-template-rows: 200px 348px;
     gap: 14px;
     justify-content: center;
   }
@@ -989,21 +993,21 @@ a:hover {
   }
 
   .galeria__item--p5c {
-    grid-column: 2 / span 2;
+    grid-column: 2 / 4;
     grid-row: 1;
-    object-position: 50% 55%;
+    object-position: 50% 48%;
   }
 
   .galeria__item--p5d {
     grid-column: 2;
     grid-row: 2;
-    object-position: 50% 40%;
+    object-position: 50% 35%;
   }
 
   .galeria__item--p5e {
     grid-column: 3;
     grid-row: 2;
-    object-position: 50% 30%;
+    object-position: 52% 45%;
   }
 
   .hero__frame::before {
